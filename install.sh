@@ -40,14 +40,15 @@ REPO_DIR="${TMP_DIR}/discover-${BRANCH}"
 
 mkdir -p "${SKILLS_DEST}"
 
-src="${REPO_DIR}/.claude/skills/discover"
 dst="${SKILLS_DEST}/discover"
 
-[[ -d "${src}" ]] || die "discover skill not found in download. Please report this at https://github.com/${REPO}/issues"
+[[ -f "${REPO_DIR}/SKILL.md" ]] || die "discover skill not found in download. Please report this at https://github.com/${REPO}/issues"
+[[ -d "${REPO_DIR}/ref" ]]     || die "ref/ directory not found in download. Please report this at https://github.com/${REPO}/issues"
 
 rm -rf "${dst}"
-cp -r "${src}" "${dst}"
-rm -rf "${dst}/run" "${dst}/evals"
+mkdir -p "${dst}"
+cp "${REPO_DIR}/SKILL.md" "${dst}/SKILL.md"
+cp -r "${REPO_DIR}/ref" "${dst}/ref"
 
 # ── Verify ────────────────────────────────────────────────────────────────────
 
